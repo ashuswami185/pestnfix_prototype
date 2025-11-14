@@ -121,22 +121,28 @@ const Booking = () => {
           <p className="text-muted-foreground">Complete the form below to schedule your service</p>
         </div>
 
-        {/* Progress Steps */}
-        <div className="flex justify-between mb-8 animate-fade-in">
-          {[1, 2, 3].map((s) => (
-            <div key={s} className="flex-1 flex items-center">
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
-                step >= s ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"
-              }`}>
-                {s}
-              </div>
-              {s < 3 && <div className={`flex-1 h-1 mx-2 transition-colors ${step > s ? "bg-secondary" : "bg-muted"}`} />}
-            </div>
-          ))}
-        </div>
-
         {/* Form */}
         <form onSubmit={handleSubmit} className="gradient-card rounded-2xl p-8 shadow-card">
+          {/* Progress Steps */}
+          <div className="flex items-center gap-2 mb-8 animate-fade-in">
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold flex-shrink-0 transition-colors ${
+              step >= 1 ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"
+            }`}>
+              1
+            </div>
+            <div className={`flex-1 h-1 transition-colors ${step > 1 ? "bg-secondary" : "bg-muted"}`} />
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold flex-shrink-0 transition-colors ${
+              step >= 2 ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"
+            }`}>
+              2
+            </div>
+            <div className={`flex-1 h-1 transition-colors ${step > 2 ? "bg-secondary" : "bg-muted"}`} />
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold flex-shrink-0 transition-colors ${
+              step >= 3 ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"
+            }`}>
+              3
+            </div>
+          </div>
           {/* Step 1: Choose Service */}
           {step === 1 && (
             <div className="space-y-4 animate-fade-in">
@@ -172,7 +178,7 @@ const Booking = () => {
                   id="name"
                   value={formData.name}
                   onChange={(e) => handleInputChange("name", e.target.value)}
-                  placeholder="John Doe"
+                  placeholder=""
                 />
               </div>
               <div>
@@ -182,7 +188,7 @@ const Booking = () => {
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleInputChange("email", e.target.value)}
-                  placeholder="john@example.com"
+                  placeholder=""
                 />
               </div>
               <div>
@@ -192,7 +198,7 @@ const Booking = () => {
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => handleInputChange("phone", e.target.value)}
-                  placeholder="+1 (555) 123-4567"
+                  placeholder=""
                 />
               </div>
               <div>

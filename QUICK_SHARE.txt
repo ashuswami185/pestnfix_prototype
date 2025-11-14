@@ -1,0 +1,66 @@
+╔════════════════════════════════════════════════════════════╗
+║           🚀 QUICK NGROK SHARING GUIDE 🚀                 ║
+╚════════════════════════════════════════════════════════════╝
+
+█ STEP 1: Install Ngrok (one-time)
+  └─ brew install ngrok
+  └─ Sign up: https://dashboard.ngrok.com/signup
+  └─ Get token: https://dashboard.ngrok.com/get-started/your-authtoken
+  └─ ngrok config add-authtoken YOUR_TOKEN
+
+█ STEP 2: Start Backend
+  [Terminal 1]
+  cd backend
+  npm run dev
+
+█ STEP 3: Expose Backend
+  [Terminal 2]
+  ngrok http 4000
+  
+  📋 COPY THIS: https://abc-123-xyz.ngrok-free.app
+
+█ STEP 4: Update Frontend Config
+  [Terminal 3]
+  cd frontend
+  echo "VITE_API_URL=https://abc-123-xyz.ngrok-free.app/api" > .env
+  
+  (Replace abc-123-xyz with YOUR backend URL from step 3!)
+
+█ STEP 5: Start Frontend
+  [Still in Terminal 3]
+  npm run dev
+
+█ STEP 6: Expose Frontend
+  [Terminal 4]
+  ngrok http 8080
+  
+  🎉 SHARE THIS URL WITH FRIENDS: https://def-456-uvw.ngrok-free.app
+
+█ STEP 7: Update Backend CORS
+  cd backend
+  
+  Add to .env file:
+  FRONTEND_ORIGIN=https://def-456-uvw.ngrok-free.app
+  
+  (Replace def-456-uvw with YOUR frontend URL from step 6!)
+  
+  Then RESTART backend (Ctrl+C in Terminal 1, then npm run dev)
+
+╔════════════════════════════════════════════════════════════╗
+║                     ✅ YOU'RE DONE!                        ║
+║   Share the frontend URL from Step 6 with your friends    ║
+║        Keep all 4 terminals running while they use it      ║
+╚════════════════════════════════════════════════════════════╝
+
+⚡ QUICK TIPS:
+  • URLs change each time you restart ngrok
+  • Free plan sessions expire after 2 hours
+  • Don't let your computer sleep!
+  • Frontend URL = for friends
+  • Backend URL = for your .env config only
+
+🐛 TROUBLESHOOTING:
+  • CORS error? → Check backend .env has frontend URL
+  • Can't connect? → Check backend .env in frontend has backend URL
+  • 502 error? → Make sure backend/frontend are running
+

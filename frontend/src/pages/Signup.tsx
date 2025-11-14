@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Shield } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { AuthApi } from "@/lib/api";
+import { saveAuth } from "@/hooks/use-auth";
+import { GoogleLogin, CredentialResponse } from '@react-oauth/google';
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -14,6 +16,7 @@ const Signup = () => {
     password: "",
     confirmPassword: "",
   });
+  const navigate = useNavigate();
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -35,11 +38,17 @@ const Signup = () => {
       return;
     }
     try {
-      await AuthApi.signup({ email: formData.email, password: formData.password });
+      const res = await AuthApi.signup({ 
+        email: formData.email, 
+        password: formData.password,
+        name: formData.name 
+      });
+      saveAuth(res.user, res.token);
       toast({
         title: "Account Created!",
         description: "Welcome to PestnFix!",
       });
+      navigate("/");
     } catch (err: any) {
       toast({
         title: "Signup Failed",
@@ -47,6 +56,35 @@ const Signup = () => {
         variant: "destructive",
       });
     }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
+    try {
+      if (!credentialResponse.credential) {
+        throw new Error("No credential received");
+      }
+      const res = await AuthApi.googleAuth({ credential: credentialResponse.credential });
+      saveAuth(res.user, res.token);
+      toast({
+        title: "Account Created!",
+        description: "Welcome to PestnFix!",
+      });
+      navigate("/");
+    } catch (err: any) {
+      toast({
+        title: "Google Sign Up Failed",
+        description: err?.message || "Please try again later.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleGoogleError = () => {
+    toast({
+      title: "Google Sign Up Failed",
+      description: "Could not connect to Google. Please try again.",
+      variant: "destructive",
+    });
   };
 
   return (
@@ -130,8 +168,19 @@ const Signup = () => {
               <div className="w-full border-t border-border"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-background/80 text-muted-foreground">Or</span>
+              <span className="px-2 bg-background/80 text-muted-foreground">Or continue with</span>
             </div>
+          </div>
+
+          {/* Google Sign In */}
+          <div className="flex justify-center mb-6">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={handleGoogleError}
+              useOneTap
+              size="large"
+              width="100%"
+            />
           </div>
 
           {/* Login Link */}

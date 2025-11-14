@@ -1,9 +1,16 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Bug, Droplets, Sparkles, Building2, Leaf, Award, Users, Clock } from "lucide-react";
+import { Bug, Droplets, Sparkles, Building2 } from "lucide-react";
 import ServiceCard from "@/components/ServiceCard";
-import FeatureCard from "@/components/FeatureCard";
-import heroImage from "@/assets/hero-image.jpg";
+import SEO from "@/components/SEO";
+import VideoTestimonials from "@/components/VideoTestimonials";
+import BeforeAfterGallery from "@/components/BeforeAfterGallery";
+import StickyContactBar from "@/components/StickyContactBar";
+import SocialProofNotification from "@/components/SocialProofNotification";
+import StatisticsSection from "@/components/StatisticsSection";
+import InteractiveServiceSelector from "@/components/InteractiveServiceSelector";
+import FAQSection from "@/components/FAQSection";
+import BrandCollaboration from "@/components/BrandCollaboration";
 
 const Home = () => {
   const services = [
@@ -11,106 +18,156 @@ const Home = () => {
       icon: Bug,
       title: "Pest Control",
       description: "Comprehensive pest elimination for a safe, pest-free environment using eco-friendly methods.",
+      price: 499,
+      originalPrice: 799,
     },
     {
       icon: Droplets,
       title: "Waterproofing",
       description: "Advanced waterproofing solutions to protect your property from water damage and leaks.",
+      price: 1999,
+      originalPrice: 2499,
     },
     {
       icon: Sparkles,
       title: "Sanitization",
       description: "Professional sanitization services ensuring hygiene and safety for your spaces.",
+      price: 699,
+      originalPrice: 999,
     },
     {
       icon: Building2,
       title: "Commercial Cleaning",
       description: "Specialized cleaning services for offices, banks, apartments, and commercial buildings.",
-    },
-  ];
-
-  const features = [
-    {
-      icon: Leaf,
-      title: "Eco-Friendly Chemicals",
-      description: "We use environmentally safe products that are tough on pests but gentle on the planet.",
-    },
-    {
-      icon: Award,
-      title: "Certified Experts",
-      description: "Our team consists of trained and certified professionals with years of experience.",
-    },
-    {
-      icon: Clock,
-      title: "Fast & Reliable Service",
-      description: "Quick response times and efficient service delivery to minimize your downtime.",
-    },
-    {
-      icon: Users,
-      title: "Affordable Plans",
-      description: "Competitive pricing with flexible payment options to suit every budget.",
-    },
-  ];
-
-  const testimonials = [
-    {
-      name: "Sarah Johnson",
-      role: "Homeowner",
-      content: "PestnFix completely transformed our home! Their pest control service was thorough and professional. Highly recommended!",
-    },
-    {
-      name: "Michael Chen",
-      role: "Office Manager",
-      content: "We've been using PestnFix for our office building for over a year. Their commercial cleaning service is exceptional.",
-    },
-    {
-      name: "Emily Rodriguez",
-      role: "Property Manager",
-      content: "The waterproofing work they did on our apartment complex was outstanding. No more leaks!",
+      price: 1499,
+      originalPrice: 1999,
     },
   ];
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative gradient-hero py-20 md:py-32 overflow-hidden">
+      <SEO
+        title="PestnFix - Professional Pest Control & Home Services in Hyderabad"
+        description="Leading pest control, waterproofing, and home maintenance services in Hyderabad. Eco-friendly solutions, certified experts, and guaranteed results. Book now for 20% off!"
+        keywords="pest control Hyderabad, cockroach control, termite treatment, waterproofing services, home cleaning, sanitization, commercial cleaning, pest control near me"
+        url="https://www.pestnfix.com"
+      />
+      {/* Hero Section - Modern Split Design */}
+      <section className="relative bg-white h-screen overflow-hidden">
+      {/* Special Offer Banner - Hidden on mobile */}
+        <div className="hidden md:block absolute top-0 left-0 w-full bg-gradient-to-r from-secondary via-secondary/90 to-secondary text-white py-3 animate-fade-in z-20">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 animate-fade-in">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                Your Trusted Partner in{" "}
-                <span className="text-secondary">Pest Control</span> &{" "}
-                <span className="text-secondary">Waterproofing</span>
+            <div className="relative overflow-hidden">
+            <div className="flex items-center gap-4 whitespace-nowrap animate-hero-marquee ml-auto">
+            <span className="text-sm md:text-base font-semibold">🎉 Special Offer!</span>
+                <span className="text-sm md:text-base">
+                  Get <strong className="text-xl">20% OFF</strong> on your first service
+                </span>
+            <Link to="/services">
+                  <Button variant="outline" size="sm" className="bg-white text-secondary hover:bg-white/90 border-white">
+                Book Now
+              </Button>
+            </Link>
+          </div>
+        </div>
+          </div>
+        </div>
+
+        {/* Background Pattern */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-cyan-50/50"></div>
+        <div className="absolute inset-0" style={{
+          backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(203 213 225 / 0.15) 1px, transparent 0)',
+          backgroundSize: '40px 40px'
+        }}></div>
+
+        <div className="container mx-auto px-4 lg:px-8 relative z-10 h-full flex items-center">
+          <div className="grid lg:grid-cols-2 gap-10 items-center w-full pt-24 pb-16 lg:pt-28 lg:pb-12">
+            {/* Left Content */}
+            <div className="space-y-8 animate-fade-in">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary px-4 py-2 rounded-full text-sm font-medium">
+                <span className="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+                Professional Pest Control & Home Services
+              </div>
+
+              {/* Main Heading */}
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-gray-900">
+                Expert Solutions for Your Home & Peace of Mind
               </h1>
-              <p className="text-lg text-muted-foreground">
-                Professional pest control, waterproofing, and maintenance services for homes and commercial spaces. 
-                Eco-friendly, certified, and reliable.
+
+              {/* Description */}
+              <p className="text-xl text-gray-600 leading-relaxed max-w-xl">
+                PestnFix is here for you with various services & expertise from skilled experts all around Hyderabad
               </p>
-              <div className="flex flex-wrap gap-4">
-                <Link to="/booking">
-                  <Button variant="secondary" size="lg" className="shadow-card">
+
+              {/* Buttons */}
+              <div className="flex flex-wrap gap-4 pt-4">
+                <Link to="/services">
+                  <Button
+                    size="lg"
+                    className="bg-secondary hover:bg-secondary/90 text-white px-8 py-6 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
+                  >
                     Book a Service
                   </Button>
                 </Link>
-                <Link to="/services">
-                  <Button variant="outline" size="lg">
-                    View Services
+                <Link to="/contact">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="border-2 border-gray-300 hover:border-secondary hover:bg-gray-50 text-gray-700 px-8 py-6 text-lg font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                  >
+                    Contact Us
                   </Button>
                 </Link>
               </div>
+
+              {/* Trust Indicators */}
+              <div className="flex flex-wrap gap-8 pt-6 border-t border-gray-200">
+                <div>
+                  <div className="text-3xl font-bold text-gray-900">5000+</div>
+                  <div className="text-sm text-gray-600">Happy Customers</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold text-gray-900">50+</div>
+                  <div className="text-sm text-gray-600">Expert Team</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold text-gray-900">24/7</div>
+                  <div className="text-sm text-gray-600">Support</div>
+                </div>
+              </div>
             </div>
-            <div className="relative animate-float">
-              <img 
-                src={heroImage} 
-                alt="Professional pest control service in action" 
-                className="rounded-2xl shadow-hover w-full"
+
+            {/* Right Image - Full Size */}
+            <div className="relative hidden lg:flex justify-center h-full">
+              {/* Main Image */}
+              <div className="relative h-[70vh] w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl group">
+                <img
+                  src="/images/hero/Pest control action in home environment exterminator removing cockroaches from living room _ Premium AI-generated image.jpeg"
+                  alt="Professional Pest Control Service"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+              </div>
+            </div>
+
+            {/* Mobile Image - Visible only on mobile */}
+            <div className="lg:hidden relative h-[45vh] rounded-3xl overflow-hidden shadow-2xl">
+              <img
+                src="/images/hero/Pest control action in home environment exterminator removing cockroaches from living room _ Premium AI-generated image.jpeg"
+                alt="Professional Pest Control Service"
+                className="w-full h-full object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Services Section */}
+      {/* Interactive Service Selector - What's Your Problem? */}
+      <InteractiveServiceSelector />
+
+      {/* Our Services */}
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 animate-fade-in">
@@ -119,83 +176,53 @@ const Home = () => {
               Comprehensive solutions to keep your spaces clean, safe, and protected
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {services.map((service, index) => (
               <div key={index} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
                 <ServiceCard {...service} />
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12 animate-fade-in">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Choose PestnFix?</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We're committed to delivering excellence in every service we provide
+          <div className="mt-16 text-center animate-fade-in">
+            <h3 className="text-3xl md:text-4xl font-bold mb-4">
+              Not Sure Which Service You Need?
+            </h3>
+            <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
+              Compare our services side-by-side to find the perfect solution for your needs.
             </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feature, index) => (
-              <div key={index} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                <FeatureCard {...feature} />
-              </div>
-            ))}
+            <Link to="/compare-services">
+              <Button variant="secondary" size="lg">
+                Compare Services
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12 animate-fade-in">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our Clients Say</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Don't just take our word for it - hear from our satisfied customers
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <div 
-                key={index} 
-                className="gradient-card p-6 rounded-xl shadow-card animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <p className="text-muted-foreground mb-4 italic">"{testimonial.content}"</p>
-                <div className="border-t border-border pt-4">
-                  <p className="font-semibold">{testimonial.name}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Before & After Gallery */}
+      <BeforeAfterGallery />
 
-      {/* CTA Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="gradient-card rounded-2xl p-12 text-center shadow-hover animate-fade-in">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Get Started?</h2>
-            <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Book a service today and experience the PestnFix difference. Our team is ready to help you.
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/booking">
-                <Button variant="secondary" size="lg">Book Now</Button>
-              </Link>
-              <Link to="/contact">
-                <Button variant="outline" size="lg">Contact Us</Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Why Thousands Choose PestnFix */}
+      <StatisticsSection />
+
+      {/* Video Testimonials */}
+      <VideoTestimonials />
+
+      {/* Brand Collaboration */}
+      <BrandCollaboration />
+
+      {/* FAQ Section */}
+      <FAQSection />
+
+      {/* Sticky Contact Bar - Priority 1 (Mobile only) */}
+      <StickyContactBar />
+
+      {/* Social Proof Notifications - Priority 1 */}
+      <SocialProofNotification />
     </div>
   );
 };
 
 export default Home;
+

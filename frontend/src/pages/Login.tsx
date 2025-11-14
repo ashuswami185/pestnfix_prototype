@@ -7,6 +7,7 @@ import { Shield } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { AuthApi } from "@/lib/api";
 import { saveAuth } from "@/hooks/use-auth";
+import { GoogleLogin, CredentialResponse } from '@react-oauth/google';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -41,6 +42,35 @@ const Login = () => {
         variant: "destructive",
       });
     }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
+    try {
+      if (!credentialResponse.credential) {
+        throw new Error("No credential received");
+      }
+      const res = await AuthApi.googleAuth({ credential: credentialResponse.credential });
+      saveAuth(res.user, res.token);
+      toast({
+        title: "Login Successful",
+        description: "Welcome back to PestnFix!",
+      });
+      navigate("/");
+    } catch (err: any) {
+      toast({
+        title: "Google Sign In Failed",
+        description: err?.message || "Please try again later.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleGoogleError = () => {
+    toast({
+      title: "Google Sign In Failed",
+      description: "Could not connect to Google. Please try again.",
+      variant: "destructive",
+    });
   };
 
   return (
@@ -105,8 +135,19 @@ const Login = () => {
               <div className="w-full border-t border-border"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-background/80 text-muted-foreground">Or</span>
+              <span className="px-2 bg-background/80 text-muted-foreground">Or continue with</span>
             </div>
+          </div>
+
+          {/* Google Sign In */}
+          <div className="flex justify-center mb-6">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={handleGoogleError}
+              useOneTap
+              size="large"
+              width="100%"
+            />
           </div>
 
           {/* Sign Up Link */}

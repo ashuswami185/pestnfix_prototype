@@ -1,14 +1,24 @@
-User-agent: Googlebot
-Allow: /
+# robots.txt for PestnFix
 
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Allow all crawlers
 User-agent: *
 Allow: /
+
+# Sitemap location
+Sitemap: https://www.pestnfix.com/sitemap.xml
+
+# Disallow admin and sensitive areas
+Disallow: /admin
+Disallow: /my-bookings
+Disallow: /login
+Disallow: /signup
+
+# Allow important pages
+Allow: /
+Allow: /services
+Allow: /about
+Allow: /contact
+Allow: /service/*
+
+# Crawl-delay for courtesy
+Crawl-delay: 1

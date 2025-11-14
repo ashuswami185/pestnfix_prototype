@@ -1,15 +1,20 @@
 import { useEffect, useState } from "react";
 
-export type AuthUser = { id: string; email: string; name?: string } | null;
+export type AuthUser = { 
+  id: string; 
+  email: string; 
+  name?: string;
+  picture?: string;
+  provider?: 'local' | 'google';
+} | null;
 
 const AUTH_USER_KEY = "auth_user";
 const AUTH_TOKEN_KEY = "auth_token";
 const AUTH_EVENT = "auth-changed";
 
-export function saveAuth(user: { id: string; email: string }, token: string) {
-  const name = user.email.split("@")[0];
+export function saveAuth(user: { id: string; email: string; name?: string; picture?: string; provider?: 'local' | 'google' }, token: string) {
   localStorage.setItem(AUTH_TOKEN_KEY, token);
-  localStorage.setItem(AUTH_USER_KEY, JSON.stringify({ ...user, name }));
+  localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
   window.dispatchEvent(new Event(AUTH_EVENT));
 }
 

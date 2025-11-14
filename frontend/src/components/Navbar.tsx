@@ -1,13 +1,16 @@
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X, User, Calendar, Mail, Gift, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
+import ProfileDropdown from "@/components/ProfileDropdown";
 
 const Navbar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -15,6 +18,12 @@ const Navbar = () => {
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
   ];
+
+  const handleMobileLogout = () => {
+    logout();
+    setIsOpen(false);
+    navigate("/");
+  };
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -40,13 +49,13 @@ const Navbar = () => {
               </Link>
             ))}
             {user ? (
-              <span className="text-sm font-medium text-foreground/80">Hi, {user.name || user.email}</span>
+              <ProfileDropdown />
             ) : (
               <Link to="/login">
                 <Button variant="outline" size="sm">Login</Button>
               </Link>
             )}
-            <Link to="/booking">
+            <Link to="/services">
               <Button variant="secondary" size="sm">Book Now</Button>
             </Link>
           </div>
@@ -81,15 +90,59 @@ const Navbar = () => {
               ))}
               <div className="flex flex-col space-y-2 pt-2">
                 {user ? (
-                  <div className="px-3 py-2 text-sm text-foreground/80">Hi, {user.name || user.email}</div>
+                  <>
+                    <div className="px-3 py-2 border-b border-border">
+                      <p className="text-sm font-medium">{user.name || "User"}</p>
+                      <p className="text-xs text-muted-foreground">{user.email}</p>
+                    </div>
+                    <Link to="/my-bookings" onClick={() => setIsOpen(false)}>
+                      <Button variant="ghost" className="w-full justify-start py-6">
+                        <User className="mr-3 h-5 w-5" />
+                        <span className="text-base">My Bookings</span>
+                      </Button>
+                    </Link>
+                    <Link to="/services" onClick={() => setIsOpen(false)}>
+                      <Button variant="ghost" className="w-full justify-start py-6">
+                        <Calendar className="mr-3 h-5 w-5" />
+                        <span className="text-base">Book a Service</span>
+                      </Button>
+                    </Link>
+                    <Link to="/contact" onClick={() => setIsOpen(false)}>
+                      <Button variant="ghost" className="w-full justify-start py-6">
+                        <Mail className="mr-3 h-5 w-5" />
+                        <span className="text-base">Contact Support</span>
+                      </Button>
+                    </Link>
+                    <Link to="/referral" onClick={() => setIsOpen(false)}>
+                      <Button variant="ghost" className="w-full justify-start py-6">
+                        <Gift className="mr-3 h-5 w-5" />
+                        <span className="text-base flex items-center gap-2">
+                          Refer & Earn
+                          <Badge variant="secondary" className="text-xs">New</Badge>
+                        </span>
+                      </Button>
+                    </Link>
+                    <div className="pt-2 border-t border-border">
+                      <Button 
+                        variant="ghost" 
+                        className="w-full justify-start py-6 text-destructive hover:text-destructive" 
+                        onClick={handleMobileLogout}
+                      >
+                        <LogOut className="mr-3 h-5 w-5" />
+                        <span className="text-base">Logout</span>
+                      </Button>
+                    </div>
+                  </>
                 ) : (
-                  <Link to="/login" onClick={() => setIsOpen(false)}>
-                    <Button variant="outline" className="w-full">Login</Button>
-                  </Link>
+                  <>
+                    <Link to="/login" onClick={() => setIsOpen(false)}>
+                      <Button variant="outline" className="w-full">Login</Button>
+                    </Link>
+                    <Link to="/services" onClick={() => setIsOpen(false)}>
+                      <Button variant="secondary" className="w-full">Book Now</Button>
+                    </Link>
+                  </>
                 )}
-                <Link to="/booking" onClick={() => setIsOpen(false)}>
-                  <Button variant="secondary" className="w-full">Book Now</Button>
-                </Link>
               </div>
             </div>
           </div>

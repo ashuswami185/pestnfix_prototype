@@ -1,4 +1,4 @@
-import { Shield, Award, Users, TrendingUp } from "lucide-react";
+import { Shield, Award, Users, TrendingUp, Target, Heart, Leaf } from "lucide-react";
 
 const About = () => {
   const milestones = [
@@ -45,19 +45,36 @@ const About = () => {
 
       {/* Mission Section */}
       <section className="container mx-auto px-4 mb-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="gradient-card rounded-2xl p-8 md:p-12 shadow-card animate-fade-in">
-            <h2 className="text-3xl font-bold mb-6 text-center">Our Mission</h2>
-            <p className="text-lg text-muted-foreground mb-4">
-              At PestnFix, we are committed to providing top-tier pest control, waterproofing, and maintenance services 
-              that prioritize both effectiveness and environmental responsibility. Since our founding, we've built a 
-              reputation for excellence by combining cutting-edge techniques with eco-friendly practices.
-            </p>
-            <p className="text-lg text-muted-foreground">
-              We believe that everyone deserves to live and work in a safe, clean, and protected environment. 
-              That's why we offer comprehensive solutions tailored to meet the unique needs of both residential 
-              and commercial properties, from small apartments to large office buildings.
-            </p>
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">Our Mission</h2>
+          <div className="grid md:grid-cols-3 gap-8 mb-8">
+            <div className="gradient-card rounded-2xl p-8 shadow-card animate-fade-in text-center">
+              <div className="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-6">
+                <Target className="h-10 w-10 text-secondary" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Excellence</h3>
+              <p className="text-muted-foreground">
+                Committed to providing top-tier pest control and waterproofing services with cutting-edge techniques.
+              </p>
+            </div>
+            <div className="gradient-card rounded-2xl p-8 shadow-card animate-fade-in text-center" style={{ animationDelay: "100ms" }}>
+              <div className="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-6">
+                <Leaf className="h-10 w-10 text-secondary" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Eco-Friendly</h3>
+              <p className="text-muted-foreground">
+                Environmental responsibility is at our core, using eco-friendly practices that protect both you and nature.
+              </p>
+            </div>
+            <div className="gradient-card rounded-2xl p-8 shadow-card animate-fade-in text-center" style={{ animationDelay: "200ms" }}>
+              <div className="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-6">
+                <Heart className="h-10 w-10 text-secondary" />
+              </div>
+              <h3 className="text-xl font-semibold mb-3">Care</h3>
+              <p className="text-muted-foreground">
+                We believe everyone deserves a safe, clean environment. Tailored solutions for homes and businesses.
+              </p>
+            </div>
           </div>
         </div>
       </section>

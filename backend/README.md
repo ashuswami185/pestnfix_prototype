@@ -15,6 +15,9 @@ SMTP_USER=your_user
 SMTP_PASS=your_pass
 MAIL_FROM=no-reply@pestnfix.com
 BOOKINGS_TO_EMAIL=infoa@Pestnfix.com
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
 ```
 
 ## Install & Run
